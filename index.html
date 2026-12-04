@@ -7,7 +7,7 @@
 <meta name="description" content="Студия визуальных и специальных эффектов «Тридевятое»: VFX для кино, сериалов, рекламы и игр.">
 <meta name="theme-color" content="#0D0C0A">
 <meta property="og:title" content="Тридевятое — студия визуальных и специальных эффектов">
-<meta property="og:image" content="assets/img/hero-poster-big.jpg">
+<meta property="og:image" content="assets/hero-poster-big.jpg">
 <link rel="icon" href="assets/logo/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,7 +43,7 @@ nav{margin-left:auto;display:flex;gap:28px;font-size:14px;color:var(--mut)}nav a
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--ln);border-radius:6px;color:var(--tx);width:42px;height:42px;font-size:20px;cursor:pointer}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;padding:calc(min(100vw,2400px)*.27 + 84px) 0 56px;overflow:hidden;text-align:center}
-.hero-bg{position:absolute;inset:0;z-index:-2;background:#000 url(assets/img/hero-poster-big.jpg) center 64px/min(100%,2400px) auto no-repeat}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:#000 url(assets/hero-poster-big.jpg) center 64px/min(100%,2400px) auto no-repeat}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 4%,rgba(13,12,10,.82) 34%,transparent 62%)}
 .hgrid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
 .badge{display:inline-block;border:1px solid rgba(247,179,43,.55);color:var(--gold);border-radius:6px;padding:6px 12px;font-size:12px;font-weight:600;letter-spacing:.1em;margin-bottom:22px}
@@ -162,7 +162,7 @@ header.sc{box-shadow:0 6px 30px rgba(0,0,0,.45)}nav a.on{color:var(--gold)}
 
 <main id="top">
 <section class="hero" id="about">
-  <!-- Фон первого экрана: большой постер assets/img/hero-poster-big.jpg -->
+  <!-- Фон первого экрана: большой постер assets/hero-poster-big.jpg -->
   <div class="hero-bg" role="img" aria-label="Студия «Тридевятое»"></div>
   <div class="wrap">
     <span class="badge">СТУДИЯ ВИЗУАЛЬНЫХ И СПЕЦИАЛЬНЫХ ЭФФЕКТОВ</span>
@@ -188,7 +188,7 @@ header.sc{box-shadow:0 6px 30px rgba(0,0,0,.45)}nav a.on{color:var(--gold)}
   <h2>Шоурил и VFX-примеры</h2><p class="lead">Лучшие кадры студии за 2025 год и отдельные проекты из нарезки.</p>
   <div class="reel">
     <div class="rbox" id="rbox">
-      <video id="rv" controls preload="metadata" playsinline poster="assets/img/reel-poster.jpg"><source src="assets/vfx/DemoReel_2025.mp4" type="video/mp4"></video>
+      <video id="rv" controls preload="metadata" playsinline poster="assets/reel-poster.jpg"><source src="assets/vfx/DemoReel_2025.mp4" type="video/mp4"></video>
       <button class="big" id="rplay">▶ Смотреть шоурил</button>
       <button class="fs" id="rfs">⛶ На весь экран</button>
     </div>
@@ -271,14 +271,14 @@ const services=[
 $('#svcGrid').innerHTML=services.map((s,n)=>`<button class="card svc" data-svc="${n}">${ic(s.i)}<h3>${s.t}</h3><p>${s.d}</p><span class="more">Подробнее</span></button>`).join('');
 
 /* ===== Разделы шоурила: start — секунда начала в DemoReel_2025.mp4 =====
-   Свой отдельный ролик: {src:'assets/vfx/example-1.mp4',start:0,...}; постер — любой jpg в assets/img/ */
+   Свой отдельный ролик: {src:'assets/vfx/example-1.mp4',start:0,...}; постер — любой jpg в assets/ */
 const CH=[
  {n:'Hunting Season',img:'hunting-season',start:0,tm:'0:00'},
  {n:'Tiger Mom',img:'tiger-mom',start:4,tm:'0:04'},
  {n:'Goosebumps',img:'goosebumps',start:22,tm:'0:22'},
  {n:'Coyotes',img:'coyotes',start:52,tm:'0:52'},
  {n:'The Last Resort',img:'last-resort',start:70,tm:'1:10'}];
-$('#chaps').insertAdjacentHTML('afterbegin',CH.map(c=>`<button class="card chap" data-video="${c.src||'assets/vfx/DemoReel_2025.mp4'}" data-start="${c.start}"><div class="th"><img src="assets/img/ch-${c.img}.jpg" alt="" loading="lazy"><i>${c.tm}</i></div><div class="tx"><h3>${c.n}</h3><p>Фрагмент шоурила 2025</p></div></button>`).join(''));
+$('#chaps').insertAdjacentHTML('afterbegin',CH.map(c=>`<button class="card chap" data-video="${c.src||'assets/vfx/DemoReel_2025.mp4'}" data-start="${c.start}"><div class="th"><img src="assets/ch-${c.img}.jpg" alt="" loading="lazy"><i>${c.tm}</i></div><div class="tx"><h3>${c.n}</h3><p>Фрагмент шоурила 2025</p></div></button>`).join(''));
 
 /* ===== Портфолио: cat = kino | serial | fantasy (можно несколько). Постеры: assets/posters/<файл>.jpg ===== */
 const films=[
